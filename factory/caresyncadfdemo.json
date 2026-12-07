@@ -1,0 +1,16 @@
+{
+	"name": "caresyncadfdemo",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "centralindia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "1f08953e-d719-4ae2-83fe-6fa4b9541e37",
+		"tenantId": "80b98f8b-1c43-4da5-be49-b58faeb48186"
+	}
+}
