@@ -17,7 +17,7 @@
 				"typeProperties": {
 					"source": {
 						"type": "PostgreSqlV2Source",
-						"query": "SELECT * FROM public.doctors;",
+						"query": "select * from PUBLIC.doctors",
 						"queryTimeout": "02:00:00"
 					},
 					"sink": {
@@ -41,7 +41,7 @@
 				},
 				"inputs": [
 					{
-						"referenceName": "PostgreSqlTable2",
+						"referenceName": "PostgreSqlTable3",
 						"type": "DatasetReference"
 					}
 				],

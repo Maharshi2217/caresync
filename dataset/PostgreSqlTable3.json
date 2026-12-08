@@ -1,0 +1,12 @@
+{
+	"name": "PostgreSqlTable3",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "PostgreSql4",
+			"type": "LinkedServiceReference"
+		},
+		"annotations": [],
+		"type": "PostgreSqlV2Table",
+		"schema": []
+	}
+}
