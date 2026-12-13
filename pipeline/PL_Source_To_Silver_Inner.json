@@ -77,7 +77,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select * from PUBLIC.@{activity('Lookup1').output.value[0].source_system}",
+							"value": "@concat(\n    'SELECT * FROM public.',\n    activity('Lookup1').output.value[0].source_table_name\n)",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
