@@ -28,7 +28,7 @@
 						"referenceName": "AzureSqlTable1",
 						"type": "DatasetReference"
 					},
-					"firstRowOnly": true
+					"firstRowOnly": false
 				}
 			},
 			{
@@ -77,7 +77,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select * from PUBLIC.@{activity('Lookup1').output.source_table_name}",
+							"value": "select * from PUBLIC.@{activity('Lookup1').output.value[0].source_system}",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -115,7 +115,7 @@
 						"parameters": {
 							"container": "landing",
 							"folder": {
-								"value": "@concat(\n\t\t\t\t\tactivity('Lookup1').output.source_system,\n\t\t\t\t\t'/',\n\t\t\t\t\tactivity('Lookup1').output.source_table_name,\n\t\t\t\t\t'/',\n\t\t\t\t\tvariables('SetStartTime')\n\t\t\t\t)",
+								"value": "@concat(\n\t\t\t\t\tactivity('Lookup1').output.value[0].source_system,\n\t\t\t\t\t'/',\n\t\t\t\t\tactivity('Lookup1').output.value[0].source_table_name,\n\t\t\t\t\t'/',\n\t\t\t\t\tvariables('SetStartTime')\n\t\t\t\t)",
 								"type": "Expression"
 							}
 						}
