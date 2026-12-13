@@ -1,5 +1,5 @@
 {
-	"name": "Source_to_Silver",
+	"name": "PL_Source_To_Silver_Main",
 	"properties": {
 		"activities": [
 			{
@@ -17,17 +17,60 @@
 				"typeProperties": {
 					"source": {
 						"type": "AzureSqlSource",
-						"sqlReaderQuery": "Select * from ctrl.table_config",
+						"sqlReaderQuery": {
+							"value": "@concat(\n    'SELECT * FROM ctrl.table_config WHERE source_system = ''',\n    pipeline().parameters.source_name,\n    ''''\n)",
+							"type": "Expression"
+						},
 						"queryTimeout": "02:00:00",
 						"partitionOption": "None"
 					},
 					"dataset": {
 						"referenceName": "AzureSqlTable1",
 						"type": "DatasetReference"
+					},
+					"firstRowOnly": false
+				}
+			},
+			{
+				"name": "ForEach1",
+				"type": "ForEach",
+				"dependsOn": [
+					{
+						"activity": "Lookup1",
+						"dependencyConditions": [
+							"Succeeded"
+						]
 					}
+				],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@activity('Lookup1').output.value",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "Set variable1",
+							"type": "SetVariable",
+							"dependsOn": [],
+							"policy": {
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": []
+						}
+					]
 				}
 			}
 		],
+		"parameters": {
+			"source_name": {
+				"type": "string"
+			},
+			"table_id": {
+				"type": "string"
+			}
+		},
 		"annotations": []
 	}
 }
